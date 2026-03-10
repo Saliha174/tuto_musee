@@ -1,0 +1,25 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil{% endblock %}
+
+{% block body %}
+    <div class="p-4 bg-light rounded">
+        <h1 class="mb-3">Bienvenue dans le mini musée Symfony</h1>
+
+        <p>
+            Cette application sert à apprendre Symfony à travers une version simplifiée du projet musée.
+        </p>
+
+        <ul>
+            <li>Inscription / connexion</li>
+            <li>Liste des missions</li>
+            <li>Liste des artworks</li>
+            <li>Question / réponses</li>
+            <li>Progression du joueur</li>
+        </ul>
+
+        <a href="{{ path('mission_list') }}" class="btn btn-primary">
+            Voir les missions
+        </a>
+    </div>
+{% endblock %}

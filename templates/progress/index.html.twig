@@ -1,0 +1,37 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Progression{% endblock %}
+
+{% block body %}
+    <h1 class="mb-4">Ma progression</h1>
+
+    <div class="card mb-4">
+        <div class="card-body">
+            <p><strong>Mission :</strong> {{ progress.missionTitle }}</p>
+            <p><strong>Statut :</strong> {{ progress.missionStatus }}</p>
+            <p><strong>Artworks trouvés :</strong> {{ progress.artworksFound }}/{{ progress.totalArtworks }}</p>
+            <p><strong>Essais sur l’énigme finale :</strong> {{ progress.finalRiddleAttempts }}</p>
+        </div>
+    </div>
+
+    <h2 class="h4 mb-3">Détail des artworks</h2>
+
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Artwork</th>
+                <th>Statut</th>
+                <th>Essais</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for artwork in artworks %}
+                <tr>
+                    <td>{{ artwork.title }}</td>
+                    <td>{{ artwork.status }}</td>
+                    <td>{{ artwork.attempts }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ mission.title }}{% endblock %}
+
+{% block body %}
+    <h1 class="mb-3">{{ mission.title }}</h1>
+    <p>{{ mission.description }}</p>
+
+    <div class="alert alert-info">
+        <strong>Énigme finale :</strong> {{ mission.finalQuestion }}
+    </div>
+
+    <h2 class="mt-4 mb-3">Artworks de la mission</h2>
+
+    <div class="row">
+        {% for artwork in artworks %}
+            <div class="col-md-6 mb-3">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <p class="text-muted mb-1">Ordre : {{ artwork.displayOrder }}</p>
+                        <h3 class="h5">{{ artwork.title }}</h3>
+                        <p>{{ artwork.description }}</p>
+
+                        <a href="{{ path('artwork_show', { id: artwork.id }) }}" class="btn btn-outline-primary">
+                            Interagir avec cet artwork
+                        </a>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% endblock %}
